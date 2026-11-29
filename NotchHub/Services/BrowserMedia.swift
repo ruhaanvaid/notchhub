@@ -150,6 +150,27 @@ enum BrowserMedia {
         return "tell application id \"\(browser.bundleIdentifier)\" to execute \(target) javascript \(js)"
     }
 
+    /// Selects the tab, brings its window to the front (un-minimising it) and activates the
+    /// browser. Needs only the Automation permission, not JavaScript from Apple Events.
+    static func revealScript(browser: MediaPlayer, tab: BrowserTab) -> String {
+        let isSafari = browser == .safari
+        let selectTab = isSafari
+            ? "set current tab of theWindow to tab \(tab.tabIndex) of theWindow"
+            : "set active tab index of theWindow to \(tab.tabIndex)"
+        let minimized = isSafari ? "miniaturized" : "minimized"
+        return """
+            tell application id "\(browser.bundleIdentifier)"
+                set theWindow to window id \(tab.windowID)
+                try
+                    if \(minimized) of theWindow then set \(minimized) of theWindow to false
+                end try
+                \(selectTab)
+                set index of theWindow to 1
+                activate
+            end tell
+            """
+    }
+
     /// An AppleScript string literal.
     private static func literal(_ text: String) -> String {
         "\"" + text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""

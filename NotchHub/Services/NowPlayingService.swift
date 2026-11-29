@@ -240,6 +240,20 @@ final class NowPlayingService {
         }
     }
 
+    /// Brings forward what's playing: the browser tab (its window in front), or the app.
+    func revealSource() {
+        guard let track, track.player.isRunning else { return }
+        if track.player.isBrowser, let tab = track.tab {
+            let source = BrowserMedia.revealScript(browser: track.player, tab: tab)
+            Task { _ = await runner.run(source) }
+            return
+        }
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: track.player.bundleIdentifier) else { return }
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = true
+        NSWorkspace.shared.openApplication(at: url, configuration: configuration)
+    }
+
     func openAutomationSettings() {
         let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!
         NSWorkspace.shared.open(url)

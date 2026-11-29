@@ -27,15 +27,24 @@ struct NowPlayingView: View {
 
     private var row: some View {
         HStack(spacing: 12) {
-            artwork
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(NotchStyle.titleFont)
-                    .foregroundStyle(service.track == nil ? NotchStyle.secondary : NotchStyle.primary)
-                    .lineLimit(1)
-                subtitle
+            // Artwork and title: click to go to the app or browser tab that's playing.
+            Button(action: service.revealSource) {
+                HStack(spacing: 12) {
+                    artwork
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(title)
+                            .font(NotchStyle.titleFont)
+                            .foregroundStyle(service.track == nil ? NotchStyle.secondary : NotchStyle.primary)
+                            .lineLimit(1)
+                        subtitle
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .contentShape(Rectangle())
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .buttonStyle(.plain)
+            .disabled(service.track == nil)
+            .help(service.track.map { "Show in \($0.player.displayName)" } ?? "")
 
             if let track = service.track, !track.canControl {
                 // Browser media without "Allow JavaScript from Apple Events": no buttons yet.
