@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One row: artwork with a soft glow in its own colour, title and artist, transport controls.
+/// One row: artwork, title and artist, transport controls.
 struct NowPlayingView: View {
     let service: NowPlayingService
     /// Opens Settings, which has the full explanation of browser playback controls.
@@ -163,7 +163,6 @@ struct NowPlayingView: View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         let site = service.track?.site
         let siteColor = site.map { Color(rgb: $0.color) }
-        let tint = service.artworkTint.map(Color.init(nsColor:)) ?? (service.artwork == nil ? siteColor : nil)
         return ZStack {
             shape.fill(NotchStyle.fill)
             if let image = service.artwork, service.track != nil, service.artworkIsLogo {
@@ -194,14 +193,6 @@ struct NowPlayingView: View {
         }
         .frame(width: 56, height: 56)
         .clipShape(shape)
-        .background {
-            if let tint, service.track != nil {
-                shape.fill(tint)
-                    .blur(radius: 16)
-                    .opacity(0.55)
-                    .scaleEffect(1.15)
-            }
-        }
         .scaleEffect(service.track?.isPlaying == false ? 0.92 : 1)
         .animation(.spring(response: 0.35, dampingFraction: 0.7), value: service.track?.isPlaying)
     }
