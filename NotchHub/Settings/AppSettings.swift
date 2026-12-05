@@ -41,6 +41,8 @@ final class AppSettings {
     var aiAlerts: Bool { didSet { store(aiAlerts, Key.aiAlerts) } }
     /// A soft sound when an AI tool needs input.
     var aiAlertSound: Bool { didSet { store(aiAlertSound, Key.aiAlertSound) } }
+    /// Pop-ups when an AI chatbot (ChatGPT, Claude, Gemini, …) finishes answering.
+    var aiChatAlerts: Bool { didSet { store(aiChatAlerts, Key.aiChatAlerts) } }
 
     // Updates
     /// Once a day, ask GitHub whether a newer release exists.
@@ -71,6 +73,7 @@ final class AppSettings {
         static let timerSound = "timerSound"
         static let aiAlerts = "aiAlerts"
         static let aiAlertSound = "aiAlertSound"
+        static let aiChatAlerts = "aiChatAlerts"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -96,6 +99,7 @@ final class AppSettings {
             Key.timerSound: "Glass",
             Key.aiAlerts: true,
             Key.aiAlertSound: true,
+            Key.aiChatAlerts: true,
         ])
         replaceVolumeHUD = defaults.bool(forKey: Key.replaceVolumeHUD)
         replaceBrightnessHUD = defaults.bool(forKey: Key.replaceBrightnessHUD)
@@ -118,6 +122,7 @@ final class AppSettings {
         timerSound = defaults.string(forKey: Key.timerSound) ?? "Glass"
         aiAlerts = defaults.bool(forKey: Key.aiAlerts)
         aiAlertSound = defaults.bool(forKey: Key.aiAlertSound)
+        aiChatAlerts = defaults.bool(forKey: Key.aiChatAlerts)
     }
 
     private func store(_ value: Any, _ key: String) {

@@ -38,7 +38,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>NotchHub controls Music and Spotify to show what's playing and to play, pause, and skip tracks.</string>
+	<string>NotchHub controls Music, Spotify and your browser to show what's playing, to play, pause and skip, and to notice when an AI chat finishes answering.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2026 Ruhaan Vaid. MIT License.</string>
 </dict>

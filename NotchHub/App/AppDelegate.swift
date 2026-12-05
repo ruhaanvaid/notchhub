@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let keyboard = KeyboardStatusService()
     let timer = TimerService()
     let aiAlerts = AIAlertService()
+    let aiChats = AIChatWatcher()
 
     private var coordinator: NotchCoordinator?
     private var statusItemController: StatusItemController?
@@ -117,6 +118,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         aiAlerts.onAlert = { [weak coordinator] alert in coordinator?.showHUD(.aiAlert(alert), level: 0) }
+        aiChats.onFinished = { [weak self] alert in self?.aiAlerts.chatFinished(alert) }
+        aiChats.start()
         coordinator.onHUDTap = { [weak self] kind in
             if case let .aiAlert(alert) = kind { self?.aiAlerts.activate(alert) }
             if kind == .timerAlarm { self?.timer.stopAlarm() }
@@ -162,6 +165,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updates.stop()
         power.setKeepAwake(false)
         nowPlaying.stop()
+        aiChats.stop()
         outputs.stop()
         volume.stop()
         coordinator?.stop()

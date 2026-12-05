@@ -21,18 +21,29 @@ struct AIAlert: Equatable {
     var project: String?
     /// The app to bring forward when the alert is clicked (e.g. Terminal, Claude).
     var appBundleID: String?
+    /// For a chat in a browser tab: the tab to bring forward instead.
+    var browser: MediaPlayer?
+    var tab: BrowserTab?
 
     var title: String { project.map { "\(source) · \($0)" } ?? source }
 }
 
 /// Receives `notchhub://alert?…` links from the bundled `notchhub-alert` helper, which AI tools
-/// call from their hooks (Claude Code's Notification/Stop hooks, Codex's `notify`), and turns
-/// them into pop-ups. Also connects Claude Code by adding those hooks to its settings.
+/// call from their hooks (Claude Code's Notification/Stop hooks, Codex's `notify`), and alerts
+/// from `AIChatWatcher` (chatbots in the browser or their apps), and turns them into pop-ups.
+/// Also connects Claude Code by adding those hooks to its settings.
 @Observable
 @MainActor
 final class AIAlertService {
     /// Called for each alert to show.
     @ObservationIgnored var onAlert: ((AIAlert) -> Void)?
+
+    /// When each app last raised a hook alert, and a chat-watcher alert. The Claude app runs
+    /// Claude Code too, so one finished turn can arrive both ways; only the first is shown.
+    @ObservationIgnored private var lastHookAlert: [String: Date] = [:]
+    @ObservationIgnored private var lastChatAlert: [String: Date] = [:]
+    private static let duplicateWindow: TimeInterval = 10
+    @ObservationIgnored private lazy var runner = AppleScriptRunner()
 
     /// The bundled helper, `…/NotchHub.app/Contents/Resources/notchhub-alert`.
     static var helperPath: String {
@@ -87,6 +98,12 @@ final class AIAlertService {
             source: source, kind: kind, message: Self.clean(message, limit: 140),
             project: project.map { Self.clean($0, limit: 30) }, appBundleID: app
         )
+        let appKey = Self.appKey(for: alert)
+        if alert.kind == .done, let last = lastChatAlert[appKey], Date().timeIntervalSince(last) < Self.duplicateWindow {
+            log.info("hook alert from \(alert.source, privacy: .public) skipped: the chat watcher just showed it")
+            return
+        }
+        lastHookAlert[appKey] = Date()
         log.info("alert from \(alert.source, privacy: .public) (\(String(describing: alert.kind), privacy: .public)): \(alert.message, privacy: .public) project=\(alert.project ?? "-", privacy: .public) app=\(alert.appBundleID ?? "-", privacy: .public)")
         if alert.kind == .needsInput, AppSettings.shared.aiAlertSound {
             NSSound(named: "Tink")?.play()
@@ -94,8 +111,29 @@ final class AIAlertService {
         onAlert?(alert)
     }
 
+    /// An AI chat finished (from `AIChatWatcher`).
+    func chatFinished(_ alert: AIAlert) {
+        guard AppSettings.shared.aiAlerts, AppSettings.shared.aiChatAlerts else { return }
+        let appKey = Self.appKey(for: alert)
+        if let last = lastHookAlert[appKey], Date().timeIntervalSince(last) < Self.duplicateWindow { return }
+        lastChatAlert[appKey] = Date()
+        var alert = alert
+        alert.project = alert.project.map { Self.clean($0, limit: 30) }
+        onAlert?(alert)
+    }
+
+    /// Which app an alert belongs to, for spotting the same event arriving twice.
+    private static func appKey(for alert: AIAlert) -> String {
+        alert.appBundleID ?? appBundleID(forSource: alert.source) ?? alert.source.lowercased()
+    }
+
     /// Brings the app that raised the alert to the front.
     func activate(_ alert: AIAlert) {
+        if let browser = alert.browser, let tab = alert.tab, browser.isRunning {
+            let source = BrowserMedia.revealScript(browser: browser, tab: tab)
+            Task { _ = await runner.run(source) }
+            return
+        }
         let candidates = [alert.appBundleID, Self.appBundleID(forSource: alert.source)].compactMap { $0 }
         for id in candidates {
             if let app = NSRunningApplication.runningApplications(withBundleIdentifier: id).first {

@@ -291,6 +291,11 @@ private struct AIAlertsSection: View {
             }
             Toggle("Play a sound when one needs input", isOn: $settings.aiAlertSound)
                 .disabled(!settings.aiAlerts)
+            Toggle(isOn: $settings.aiChatAlerts) {
+                Text("Alert when an AI chat finishes answering")
+                Text("ChatGPT, Claude, Gemini, Perplexity, Grok, Copilot, DeepSeek and others, in Chrome, Safari, Arc, Brave or Edge, or in the ChatGPT, Claude, Perplexity and Copilot apps. Only when you're not looking at that chat. Browsers need \"Allow JavaScript from Apple Events\" turned on; the apps need \(PermissionsManager.accessibilityPaneName) access.")
+            }
+            .disabled(!settings.aiAlerts)
 
             LabeledContent {
                 HStack(spacing: 8) {

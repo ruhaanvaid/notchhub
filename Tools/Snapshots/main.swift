@@ -101,6 +101,9 @@ enum Snapshots {
         render("7b-ai-done", geometry: notch) {
             $0.showHUD(.aiAlert(AIAlert(source: "Codex", kind: .done, message: "Added the update checker and wrote tests", project: "notch", appBundleID: nil)), level: 0)
         }
+        render("7d-ai-chat-done", geometry: notch) {
+            $0.showHUD(.aiAlert(AIAlert(source: "ChatGPT", kind: .done, message: "Finished responding", project: "Packing list for Tokyo", appBundleID: "com.google.Chrome")), level: 0)
+        }
         render("7c-ai-pill", geometry: pill) {
             $0.showHUD(.aiAlert(AIAlert(source: "Claude Code", kind: .needsInput, message: "Needs your permission to use Bash", project: nil, appBundleID: nil)), level: 0)
         }

@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- A stand-in chatbot for trying NotchHub's AI chat alerts in a Debug build:
+     python3 -m http.server 8765 --directory Tools, then open http://localhost:8765/ai-chat-test.html
+     Click "Ask", switch to another app, and the notch should say the chat finished. -->
+<html><head><meta charset="utf-8"><title>Test question - Test Chat</title>
+<style>body{font:15px -apple-system,sans-serif;margin:40px}button{font:inherit;padding:6px 14px}</style>
+</head><body>
+<p id="status">Idle.</p>
+<button id="ask">Ask</button>
+<script>
+var seconds = Number(new URLSearchParams(location.search).get('seconds') || 8);
+function ask() {
+  var status = document.getElementById('status');
+  var stop = document.createElement('button');
+  stop.setAttribute('aria-label', 'Stop response');
+  stop.textContent = '■';
+  stop.onclick = finish;
+  document.body.appendChild(stop);
+  status.textContent = 'Answering for ' + seconds + ' seconds…';
+  var timer = setTimeout(finish, seconds * 1000);
+  function finish() { clearTimeout(timer); stop.remove(); status.textContent = 'Done.'; }
+}
+document.getElementById('ask').onclick = ask;
+if (location.hash === '#auto') { ask(); }
+</script></body></html>
