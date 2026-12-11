@@ -315,7 +315,11 @@ function Wings({ data, kind }: { data: NotchData; kind: "media" | "timer" }) {
       <div style={{ width: pt(200) }} />
       <div style={{ width: pt(46), display: "grid", placeItems: "center" }}>
         {kind === "media" ? (
-          <span className={`n-bars${data.playing ? "" : " is-paused"}`}>
+          // The bars take the artwork's colour (the app averages the artwork; this uses its middle stop).
+          <span
+            className={`n-bars${data.playing ? "" : " is-paused"}`}
+            style={{ ["--bar-tint" as string]: b }}
+          >
             <span />
             <span />
             <span />

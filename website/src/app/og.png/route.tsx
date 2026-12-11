@@ -55,7 +55,6 @@ export async function GET() {
                   height: 76,
                   borderRadius: 18,
                   background: "linear-gradient(135deg, #ff9a4c, #ff3d81 55%, #b347ff)",
-                  boxShadow: "0 0 40px rgba(255,61,129,0.5)",
                 }}
               />
               <div style={{ display: "flex", flexDirection: "column", marginLeft: 20, flex: 1 }}>

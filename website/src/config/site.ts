@@ -4,7 +4,7 @@
  */
 
 /** Current release. Bump this when you publish a new GitHub release; the download link follows it. */
-const version = "0.9.0";
+const version = "0.10.0";
 const repo = "https://github.com/ruhaanvaid/notchhub";
 
 export const site = {
@@ -14,7 +14,7 @@ export const site = {
   /** Current release, shown near the download buttons (set at the top of this file). */
   version,
   /** Download size of the release zip, shown in "How it works". Set to "" to hide. */
-  downloadSize: "1.7 MB",
+  downloadSize: "1.8 MB",
   /** Every Download button: the release zip itself, so clicking starts the download. */
   downloadUrl: `${repo}/releases/download/v${version}/NotchHub-${version}.zip`,
   githubUrl: repo,
@@ -43,7 +43,7 @@ export const site = {
     /** The word in `emphasis` is set in italic with the accent gradient. */
     headline: { before: "Your notch,", emphasis: "finally", after: "useful." },
     subhead:
-      "NotchHub turns the notch into a Dynamic Island-style panel for your music, timers and quick toggles. Volume, pop-ups and alerts from your AI coding tools drop out of it, right where you're already looking.",
+      "NotchHub turns the notch into a Dynamic Island-style panel for your music, timers and quick toggles. Volume, pop-ups and alerts from your AI tools drop out of it, right where you're already looking.",
     primaryCta: "Download for Mac",
     secondaryCta: "See features",
     demoLabel:
@@ -69,12 +69,12 @@ export const site = {
       {
         icon: "ai",
         title: "Know when your AI needs you",
-        body: "Claude Code, Codex and other AI coding tools can tell the notch when they need your input or finish a task. Click the alert to jump straight back to that app. Alerts stay on your Mac.",
+        body: "Claude Code and Codex tell the notch when they need your input or finish a task. ChatGPT, Claude, Gemini and other chatbots do too when they finish answering in a tab or app you're not looking at. Click the alert to jump straight back. Nothing leaves your Mac.",
       },
       {
         icon: "controls",
         title: "Quick controls",
-        body: "Play, pause, skip and drag to seek in Music, Spotify, or YouTube and Netflix in your browser. Set a clock-style timer you can pause, with an alarm that rings until you stop it. Switch audio output, keep your Mac awake, or turn on Do Not Disturb.",
+        body: "Play, pause, skip and drag to seek in Music, Spotify, or YouTube and Netflix in your browser, and click what's playing to jump to its tab or app. Set a clock-style timer you can pause, with an alarm that rings until you stop it. Switch audio output, keep your Mac awake, or turn on Do Not Disturb.",
       },
       {
         icon: "motion",
@@ -146,10 +146,10 @@ export const site = {
       shelf: "File shelf",
     },
     hints: {
-      playing: "Try play, skip, the heart, the progress bar, the output menu and the toggles. Volume lives in its own pop-up now: see the Volume tab.",
+      playing: "Try play, skip, the heart, the progress bar, the output menu and the toggles. On your Mac, clicking the artwork or title jumps to the tab or app that's playing. Volume has its own pop-up: see the Volume tab.",
       volume: "Press the keys. On your Mac, these are the volume keys on your keyboard.",
       brightness: "Press the keys. On your Mac, these are the brightness keys on your keyboard.",
-      popups: "Trigger a pop-up. On your Mac, these appear on their own when something changes, including alerts from Claude Code, Codex and other AI tools.",
+      popups: "Trigger a pop-up. On your Mac, these appear on their own when something changes, including alerts from Claude Code, Codex, ChatGPT and other AI tools.",
       timer: "Spin the wheels (try a few seconds) and press Start, then pause or cancel from the ring. When it ends, the alarm pop-up stays until you press Stop or Repeat. On your Mac, the alarm sound repeats until then, and the countdown also sits beside the closed notch.",
       shelf: "On your Mac, drag files onto the notch to park them here, and drag them out to drop them anywhere.",
     },
@@ -174,11 +174,11 @@ export const site = {
       },
       {
         q: "What permissions does it need, and why?",
-        a: "Accessibility, so it can catch the volume and brightness keys and notice Caps Lock; every other key passes straight through. Automation for Music, Spotify and your browser, so it can show what's playing and control playback. Everything except the HUD works without Accessibility. There are no accounts or analytics. NotchHub checks GitHub once a day for updates (you can turn this off), loads site icons for browser media, and sends only a song's title and artist to Apple's iTunes Search to find album art.",
+        a: "Accessibility, so it can catch the volume and brightness keys and notice Caps Lock (every other key passes straight through), and to see when the ChatGPT, Claude, Perplexity or Copilot app finishes answering. Automation for Music, Spotify and your browser, so it can show what's playing, control playback and notice when an AI chat in a tab finishes. Everything except the HUD and chat-app alerts works without Accessibility. There are no accounts or analytics. NotchHub checks GitHub once a day for updates (you can turn this off), loads site icons for browser media, and sends only a song's title and artist to Apple's iTunes Search to find album art.",
       },
       {
         q: "How do AI alerts work?",
-        a: "In Settings › AI Alerts, Connect Claude Code adds two hooks to its settings, so NotchHub pops up when Claude needs your input or finishes. Codex and any other tool with hooks or a \"run a command when done\" option can call NotchHub's bundled helper the same way. Everything happens on your Mac: the helper only opens a notchhub:// link, and nothing is sent anywhere. Chat apps without hooks, like ChatGPT, can't trigger alerts.",
+        a: "Two ways. For coding tools, Connect Claude Code in Settings › AI Alerts adds two hooks to its settings, and Codex or any tool with hooks can call NotchHub's bundled helper. For chatbots (ChatGPT, Claude, Gemini, Perplexity, Grok, Copilot, DeepSeek and more), NotchHub watches for the Stop button they show while writing; when it goes away, the answer is done, and you get an alert if you're not looking at that chat. Browsers need \"Allow JavaScript from Apple Events\" for this; the Mac apps need Accessibility. It reads only whether the Stop button is there and the tab's title, never your conversation, and nothing is sent anywhere. You can turn chat alerts off in Settings."
       },
       {
         q: "Does it slow my Mac down?",
@@ -218,6 +218,8 @@ export const site = {
       { source: "Claude Code", project: "notch", message: "Waiting for your input", kind: "needs" },
       { source: "Codex", project: "api", message: "Finished updating the tests", kind: "done" },
       { source: "Claude Code", project: "website", message: "Build failed: 2 type errors", kind: "error" },
+      // Chatbots (0.10): the tab's chat title, "Finished responding", Done.
+      { source: "ChatGPT", project: "Trip ideas for Lisbon", message: "Finished responding", kind: "done" },
     ],
     /** Timer wheels open on this length (the app opens on the last length used). */
     timerStart: { hours: 0, minutes: 25, seconds: 0 },

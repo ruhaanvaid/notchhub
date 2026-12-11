@@ -542,17 +542,7 @@ button.n-btn:active {
   transition: scale 0.5s var(--ease-spring);
 }
 
-.n-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  filter: blur(calc(16 * var(--u)));
-  opacity: 0.55;
-  scale: 1.15;
-  z-index: -1;
-}
+/* No glow behind the artwork since 0.9.2: it sits on plain black. */
 
 .n-art.is-paused {
   scale: 0.92;
@@ -634,7 +624,7 @@ button.n-btn:active {
   width: calc(2.5 * var(--u));
   height: 100%;
   border-radius: 99px;
-  background: #fff;
+  background: var(--bar-tint, #fff);
   transform-origin: 50% 50%;
   animation: n-bar 0.62s ease-in-out infinite alternate;
 }
