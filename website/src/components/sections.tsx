@@ -201,7 +201,7 @@ function MiniIsland() {
       <div className="absolute inset-x-0 top-0 h-6 bg-black/25" />
       <div className="absolute left-1/2 top-0 w-[min(78%,420px)] -translate-x-1/2 rounded-b-[26px] bg-black px-5 pb-4 pt-8 shadow-[0_18px_40px_rgb(0_0_0/0.55)] transition-transform duration-700 ease-spring group-hover:scale-[1.03]">
         <div className="flex items-center gap-3">
-          <div className="h-11 w-11 shrink-0 rounded-[10px] bg-[linear-gradient(135deg,#ff9a4c,#ff3d81_55%,#b347ff)] shadow-[0_0_24px_rgb(255_61_129/0.45)]" />
+          <div className="h-11 w-11 shrink-0 rounded-[10px] bg-[linear-gradient(135deg,#ff9a4c,#ff3d81_55%,#b347ff)]" />
           <div className="min-w-0 flex-1">
             <div className="h-2.5 w-28 max-w-full rounded-full bg-white/90" />
             <div className="mt-2 h-2 w-20 max-w-full rounded-full bg-white/35" />
